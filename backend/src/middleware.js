@@ -7,12 +7,15 @@ function requestLogger(req, res, next) {
   req.id = incoming && /^[\w-]{1,100}$/.test(incoming) ? incoming : crypto.randomUUID();
   res.set('X-Request-Id', req.id);
 
+  // Capture the full path now, without the query string (that's where emails travel)
+  const path = req.originalUrl.split('?')[0];
   const start = process.hrtime.bigint();
+
   res.on('finish', () => {
     logger.info('request', {
       request_id: req.id,
       method: req.method,
-      path: req.path, // req.path has no query string, so customer emails stay out of the logs
+      path,
       status: res.statusCode,
       duration_ms: Math.round(Number(process.hrtime.bigint() - start) / 1e6),
     });
