@@ -1,5 +1,6 @@
 const router = require('express').Router();
 const { hashOrderRequest, findOrderByKey } = require('../idempotency');
+const { createOrder, HttpError } = require('../orderService');
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -59,10 +60,13 @@ router.post('/', async (req, res) => {
       });
     }
 
-    // TODO (piece 2): create the order inside a DB transaction
-    return res.status(501).json({ error: 'Not implemented yet' });
+    const result = await createOrder(req.body, idempotencyKey, hash);
+    return res.status(result.created ? 201 : 200).json(result.order);
   } catch (err) {
-    console.error(err);
+    console.error(err); 
+    if (err instanceof HttpError) {
+      return res.status(err.status).json({ error: err.message, details: err.details });
+    }
     return res.status(500).json({ error: 'Internal server error' });
   }
 });
