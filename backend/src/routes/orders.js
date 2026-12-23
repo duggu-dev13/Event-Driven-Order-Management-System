@@ -1,0 +1,58 @@
+const router = require('express').Router();
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validateOrderBody(body) {
+  const errors = [];
+  if (!body || typeof body !== 'object') return ['Body must be JSON'];
+
+  if (typeof body.customer_name !== 'string' || !body.customer_name.trim()) {
+    errors.push('customer_name is required');
+  }
+  if (typeof body.customer_email !== 'string' || !EMAIL_RE.test(body.customer_email)) {
+    errors.push('customer_email must be a valid email');
+  }
+  if (!Array.isArray(body.items) || body.items.length === 0) {
+    errors.push('items must be a non-empty array');
+  } else {
+    body.items.forEach((item, i) => {
+      if (!Number.isInteger(item.product_id) || item.product_id <= 0) {
+        errors.push(`items[${i}].product_id must be a positive integer`);
+      }
+      if (!Number.isInteger(item.quantity) || item.quantity <= 0) {
+        errors.push(`items[${i}].quantity must be a positive integer`);
+      }
+    });
+  }
+  return errors;
+}
+
+router.post('/', async (req, res) => {
+  const idempotencyKey = req.get('Idempotency-Key');
+  if (!idempotencyKey) {
+    return res.status(400).json({ error: 'Idempotency-Key header is required' });
+  }
+
+  const errors = validateOrderBody(req.body);
+  if (errors.length > 0) {
+    return res.status(400).json({ error: 'Invalid input', details: errors });
+  }
+
+  // TODO (next step): create the order inside a DB transaction
+  res.status(501).json({ error: 'Not implemented yet' });
+});
+
+router.get('/:id', async (req, res) => {
+  const { id } = req.params;
+  const { email } = req.query;
+
+  if (!UUID_RE.test(id) || !email) {
+    return res.status(404).json({ error: 'Order not found' });
+  }
+
+  // TODO: look up the order by id AND email
+  res.status(501).json({ error: 'Not implemented yet' });
+});
+
+module.exports = router;
