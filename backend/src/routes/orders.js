@@ -1,6 +1,7 @@
 const router = require('express').Router();
 const { hashOrderRequest, findOrderByKey } = require('../idempotency');
 const { createOrder, HttpError } = require('../orderService');
+const { processPayment } = require('../paymentService');
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,7 +62,18 @@ router.post('/', async (req, res) => {
     }
 
     const result = await createOrder(req.body, idempotencyKey, hash);
-    return res.status(result.created ? 201 : 200).json(result.order);
+    if (!result.created) {
+      return res.status(200).json(result.order);
+    }
+
+    let finalStatus = result.order.order_status;
+    try {
+      finalStatus = await processPayment(result.order.id);
+    } catch (err) {
+      // The order stays PENDING_PAYMENT; a cleanup job will deal with it later.
+      console.error('payment step failed', err);
+    }
+    return res.status(201).json({ ...result.order, order_status: finalStatus });
   } catch (err) {
     console.error(err); 
     if (err instanceof HttpError) {
