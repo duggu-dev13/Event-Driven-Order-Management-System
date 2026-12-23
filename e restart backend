@@ -1,0 +1,47 @@
+* [33mcommit 9bf5eea1f5a3d3c3e25adc20a8b694206a573a8e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/get-order[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/feature/order-tests[m[33m, [m[1;32mmain[m[33m, [m[1;32mfeature/order-tests[m[33m)[m
+[31m|[m Author: Vaibhav Sonawane <work.vaibhav1308@gmail.com>
+[31m|[m Date:   Wed Dec 23 16:01:55 2026 +0530
+[31m|[m 
+[31m|[m     test: concurrent orders for the last unit
+[31m|[m 
+* [33mcommit 31dcd5e784eee8b3e29f123d01ab8364951956c5[m[33m ([m[1;31morigin/feature/payment[m[33m, [m[1;32mfeature/payment[m[33m)[m
+[31m|[m Author: Vaibhav Sonawane <work.vaibhav1308@gmail.com>
+[31m|[m Date:   Wed Dec 23 15:59:41 2026 +0530
+[31m|[m 
+[31m|[m     feat: payment simulation with stock release on failure
+[31m|[m 
+* [33mcommit 8b27c7978fae1f08d671a63af47ccb57dd03b44f[m[33m ([m[1;31morigin/feature/orders-create[m[33m, [m[1;32mfeature/orders-create[m[33m)[m
+[31m|[m Author: Vaibhav Sonawane <work.vaibhav1308@gmail.com>
+[31m|[m Date:   Wed Dec 23 15:49:27 2026 +0530
+[31m|[m 
+[31m|[m     feat: create order with stock reservation and outbox row
+[31m|[m 
+* [33mcommit ccbff621a0ead1c5e67b13712b5dfd9fe17f85ba[m
+[31m|[m Author: Vaibhav Sonawane <work.vaibhav1308@gmail.com>
+[31m|[m Date:   Wed Dec 23 15:48:18 2026 +0530
+[31m|[m 
+[31m|[m     chore: PowerShell test helper
+[31m|[m 
+* [33mcommit a63bf190650ba45ce1db936a41f8f4f22a4cc79b[m[33m ([m[1;32mfeature/orders-idempotency[m[33m)[m
+[31m|[m Author: Vaibhav Sonawane <work.vaibhav1308@gmail.com>
+[31m|[m Date:   Wed Dec 23 15:25:45 2026 +0530
+[31m|[m 
+[31m|[m     feat: idempotency check for POST /orders
+[31m|[m 
+* [33mcommit 43b291aaaf8dc986d7d6d3cbc15b225f3206240d[m[33m ([m[1;31morigin/feature/orders-idempotency[m[33m, [m[1;32mfeature/day-02-products[m[33m)[m
+[31m|[m Author: Vaibhav Sonawane <work.vaibhav1308@gmail.com>
+[31m|[m Date:   Wed Dec 23 13:05:18 2026 +0530
+[31m|[m 
+[31m|[m     feat: request_hash, outbox status
+[31m|[m   
+[31m|[m * [33mcommit 9ef5e0ba5e0e424387da2628c5b48de72b98ed6e[m[33m ([m[1;32mfeature/day-01-schema[m[33m)[m
+[31m|[m[31m/[m  Author: Vaibhav Sonawane <work.vaibhav1308@gmail.com>
+[31m|[m   Date:   Tue Dec 22 13:08:41 2026 +0530
+[31m|[m   
+[31m|[m       feat: initial database schema
+[31m|[m 
+* [33mcommit 62050988340cff0c7f0766ba6baeda200e0ea18b[m[33m ([m[1;32mfeature/day-01-docker[m[33m)[m
+  Author: Vaibhav Sonawane <work.vaibhav1308@gmail.com>
+  Date:   Tue Dec 22 11:18:01 2026 +0530
+  
+      chore: initial project structure

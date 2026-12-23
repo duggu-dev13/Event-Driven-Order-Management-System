@@ -36,7 +36,8 @@ async function createOrder(body, idempotencyKey, hash) {
          FROM products
         WHERE id = ANY($1)
         ORDER BY id
-        FOR UPDATE`,
+        FOR UPDATE
+        `,
       [productIds]
     );
     const byId = new Map(products.map((p) => [p.id, p]));
