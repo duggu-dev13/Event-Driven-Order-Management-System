@@ -1,4 +1,5 @@
 const router = require('express').Router();
+const logger = require('../logger');
 const { hashOrderRequest, findOrderByKey } = require('../idempotency');
 const { createOrder, HttpError } = require('../orderService');
 const { processPayment } = require('../paymentService');
@@ -67,15 +68,19 @@ router.post('/', async (req, res) => {
       await processPayment(result.order.id);
     } catch (err) {
       // Order stays PENDING_PAYMENT; a cleanup job will deal with it later.
-      console.error('payment step failed', err);
+      logger.error('payment step failed', {
+        request_id: req.id,
+        order_id: result.order.id,
+        ...logger.errorFields(err),
+      });
     }
     return res.status(201).json(await getOrderView(result.order.id));
   } catch (err) {
     if (err instanceof HttpError) {
       return res.status(err.status).json({ error: err.message, details: err.details });
     }
-    console.error(err);
-    return res.status(500).json({ error: 'Internal server error' });
+    logger.error('request failed', { request_id: req.id, ...logger.errorFields(err) });
+    return res.status(500).json({ error: 'Internal server error', request_id: req.id });
   }
 });
 
@@ -95,8 +100,8 @@ router.get('/:id', async (req, res) => {
     }
     return res.json(order);
   } catch (err) {
-    console.error(err);
-    return res.status(500).json({ error: 'Internal server error' });
+    logger.error('request failed', { request_id: req.id, ...logger.errorFields(err) });
+    return res.status(500).json({ error: 'Internal server error', request_id: req.id });
   }
 });
 

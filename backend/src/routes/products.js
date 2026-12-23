@@ -1,7 +1,6 @@
-const express = require('express');
+const router = require('express').Router();
 const pool = require('../db');
-
-const router = express.Router();
+const logger = require('../logger');
 
 router.get('/', async (req, res) => {
   try {
@@ -10,7 +9,7 @@ router.get('/', async (req, res) => {
     );
     res.json(result.rows);
   } catch (err) {
-    console.error(err);
+    logger.error('products query failed', { request_id: req.id, ...logger.errorFields(err) });
     res.status(500).json({ error: 'Internal server error' });
   }
 });
