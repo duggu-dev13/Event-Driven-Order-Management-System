@@ -1,4 +1,5 @@
 const router = require('express').Router();
+const { hashOrderRequest, findOrderByKey } = require('../idempotency');
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -30,8 +31,10 @@ function validateOrderBody(body) {
 
 router.post('/', async (req, res) => {
   const idempotencyKey = req.get('Idempotency-Key');
-  if (!idempotencyKey) {
-    return res.status(400).json({ error: 'Idempotency-Key header is required' });
+  if (!idempotencyKey || idempotencyKey.length > 255) {
+    return res
+      .status(400)
+      .json({ error: 'Idempotency-Key header is required (max 255 characters)' });
   }
 
   const errors = validateOrderBody(req.body);
@@ -39,8 +42,29 @@ router.post('/', async (req, res) => {
     return res.status(400).json({ error: 'Invalid input', details: errors });
   }
 
-  // TODO (next step): create the order inside a DB transaction
-  res.status(501).json({ error: 'Not implemented yet' });
+  try {
+    const hash = hashOrderRequest(req.body);
+    const existing = await findOrderByKey(idempotencyKey);
+
+    if (existing) {
+      if (existing.request_hash !== hash) {
+        return res
+          .status(409)
+          .json({ error: 'Idempotency-Key was already used with a different request' });
+      }
+      return res.status(200).json({
+        id: existing.id,
+        order_status: existing.order_status,
+        total_cents: existing.total_cents,
+      });
+    }
+
+    // TODO (piece 2): create the order inside a DB transaction
+    return res.status(501).json({ error: 'Not implemented yet' });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'Internal server error' });
+  }
 });
 
 router.get('/:id', async (req, res) => {
