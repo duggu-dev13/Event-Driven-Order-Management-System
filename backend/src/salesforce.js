@@ -48,7 +48,9 @@ async function fetchToken() {
   }
   const text = await res.text();
   if (!res.ok) {
-    throw new SalesforceError(res.status, 'token request rejected', parseJson(text));
+    const err = new SalesforceError(res.status, 'token request rejected', parseJson(text));
+    err.retryable = true; // bad or rotated credentials get fixed, so orders wait instead of dying
+    throw err;
   }
   const data = JSON.parse(text);
   logger.info('salesforce token refreshed'); // never log the token itself

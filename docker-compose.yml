@@ -25,6 +25,18 @@ services:
     volumes:
       - ./backend:/app
       - /app/node_modules
+  
+  worker:
+    build: ./backend
+    env_file: .env
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    command: node --watch src/worker.js
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
 
 volumes:
   pgdata:
