@@ -155,8 +155,9 @@
     <externalSharingModel>ControlledByParent</externalSharingModel>
     <label>Order_Item</label>
     <nameField>
+        <displayFormat>ITEM-{00000}</displayFormat>
         <label>Order_Item Name</label>
-        <type>Text</type>
+        <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Order_Items</pluralLabel>
     <searchLayouts></searchLayouts>

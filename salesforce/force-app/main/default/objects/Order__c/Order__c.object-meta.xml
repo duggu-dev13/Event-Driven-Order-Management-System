@@ -155,8 +155,9 @@
     <externalSharingModel>Private</externalSharingModel>
     <label>Order</label>
     <nameField>
+        <displayFormat>ORD-{00000}</displayFormat>
         <label>Order Name</label>
-        <type>Text</type>
+        <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Orders</pluralLabel>
     <searchLayouts></searchLayouts>

@@ -155,8 +155,9 @@
     <externalSharingModel>Private</externalSharingModel>
     <label>Integration_Log</label>
     <nameField>
+        <displayFormat>LOG-{00000}</displayFormat>
         <label>Integration_Log Name</label>
-        <type>Text</type>
+        <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Integration_Logs</pluralLabel>
     <searchLayouts></searchLayouts>
