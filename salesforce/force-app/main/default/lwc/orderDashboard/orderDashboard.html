@@ -1,0 +1,61 @@
+<template>
+    <lightning-card title="Order Dashboard" icon-name="standard:orders">
+        <div slot="actions">
+            <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh"
+                onclick={handleRefresh}></lightning-button-icon>
+        </div>
+
+        <div class="slds-p-horizontal_medium">
+            <lightning-combobox name="status" label="Status" value={statusFilter}
+                options={statusOptions} onchange={handleStatusChange}
+                class="slds-size_1-of-3 slds-m-bottom_small"></lightning-combobox>
+
+            <template lwc:if={error}>
+                <div class="slds-text-color_error slds-m-bottom_small">{error}</div>
+            </template>
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={hasOrders}>
+                <lightning-datatable key-field="Id" data={orders} columns={columns}
+                    max-row-selection="1" selected-rows={selectedRows}
+                    onrowselection={handleRowSelection} onrowaction={handleRowAction}>
+                </lightning-datatable>
+            </template>
+            <template lwc:else>
+                <p class="slds-text-color_weak slds-p-vertical_medium">No orders found.</p>
+            </template>
+        </div>
+
+        <p slot="footer" class="slds-text-color_weak">{lastUpdatedText}</p>
+    </lightning-card>
+
+    <template lwc:if={selectedOrder}>
+        <lightning-card title={detailTitle} icon-name="standard:product_item" class="slds-m-top_medium">
+            <div class="slds-p-horizontal_medium">
+                <div class="slds-grid slds-wrap slds-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-4">
+                        <p class="slds-text-title">Customer</p>
+                        <p>{selectedOrder.Customer_Name__c}</p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-4">
+                        <p class="slds-text-title">Email</p>
+                        <p>{selectedOrder.Customer_Email__c}</p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-4">
+                        <p class="slds-text-title">Status</p>
+                        <p>{selectedOrder.Status__c}</p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-4">
+                        <p class="slds-text-title">Request</p>
+                        <p>{selectedOrder.pendingLabel}</p>
+                    </div>
+                </div>
+                <lightning-datatable key-field="Id" data={items} columns={itemColumns}
+                    hide-checkbox-column="true"></lightning-datatable>
+            </div>
+        </lightning-card>
+    </template>
+</template>

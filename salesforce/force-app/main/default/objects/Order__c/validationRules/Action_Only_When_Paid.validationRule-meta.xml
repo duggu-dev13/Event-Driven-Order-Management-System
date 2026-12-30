@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Action_Only_When_Paid</fullName>
+    <active>true</active>
+    <description>Approve or Cancel can only be requested while the order is PAID.</description>
+    <errorConditionFormula>AND(NOT(ISPICKVAL(Pending_Action__c, '')), NOT(ISPICKVAL(Status__c, 'PAID')))</errorConditionFormula>
+    <errorDisplayField>Pending_Action__c</errorDisplayField>
+    <errorMessage>An action can only be requested while the order is PAID.</errorMessage>
+</ValidationRule>
