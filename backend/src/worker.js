@@ -106,7 +106,9 @@ async function markSent(id) {
 // TODO 4: retry with backoff, or fail permanently
 async function handleFailure(row, err) {
   const attempt = row.attempt_count + 1;
-  const message = String(err.message || err).slice(0, 1000);
+  // const message = String(err.message || err).slice(0, 1000);
+  const where = err.path ? ` [${err.path}]` : '';
+  const message = (String(err.message || err) + where).slice(0, 1000);
   // Our own bugs have no "retryable" flag, so they count as permanent too.
   const permanent = err.retryable !== true || attempt >= MAX_ATTEMPTS;
 

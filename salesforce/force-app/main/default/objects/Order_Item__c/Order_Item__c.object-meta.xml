@@ -153,13 +153,13 @@
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
     <externalSharingModel>ControlledByParent</externalSharingModel>
-    <label>Order_Item</label>
+    <label>Order Item</label>
     <nameField>
         <displayFormat>ITEM-{00000}</displayFormat>
         <label>Order_Item Name</label>
         <type>AutoNumber</type>
     </nameField>
-    <pluralLabel>Order_Items</pluralLabel>
+    <pluralLabel>Order Items</pluralLabel>
     <searchLayouts></searchLayouts>
     <sharingModel>ControlledByParent</sharingModel>
     <visibility>Public</visibility>
